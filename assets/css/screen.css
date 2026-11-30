@@ -395,6 +395,11 @@ body[class*=" gh-font-heading"]:not(.gh-font-heading-fira-sans):not(.gh-font-hea
     width: 100%;
 }
 
+.unleash-product-preview--failed {
+    padding: 1.6rem;
+    text-align: center;
+}
+
 .gh-canvas,
 .kg-width-full.kg-content-wide {
     --main: min(var(--content-width, 720px), 100% - var(--container-gap) * 2);
