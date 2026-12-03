@@ -2,7 +2,7 @@
     "name": "raiden",
     "description": "ROOM RAIDEN — TEAM RAIDEN official fan community theme",
     "demo": "https://raiden.unleashcms.dev",
-    "version": "1.0.0",
+    "version": "0.0.2",
     "engines": {
         "ghost": ">=5.0.0"
     },
