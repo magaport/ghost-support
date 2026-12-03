@@ -9,10 +9,10 @@ import {resolveThemeRelease} from './theme-tag.mjs';
 
 const CLI_PATH = fileURLToPath(new URL('./theme-tag.mjs', import.meta.url));
 
-function writeFixturePackageJson(name) {
+function writeFixturePackageJson(name, version = '1.0.0') {
     const dir = mkdtempSync(path.join(tmpdir(), 'theme-tag-'));
     const packageJsonPath = path.join(dir, 'package.json');
-    writeFileSync(packageJsonPath, JSON.stringify({name}));
+    writeFileSync(packageJsonPath, JSON.stringify({name, version}));
     return packageJsonPath;
 }
 
@@ -23,13 +23,14 @@ function runCli(args, env = {}) {
     });
 }
 
-test('タグと name が一致すれば zip のパスを返す', () => {
+test('タグと name・version が一致すれば zip のパスを返す', () => {
     // Arrange
     const tag = 'ywlr-v1.0.0';
     const name = 'ywlr';
+    const version = '1.0.0';
 
     // Act
-    const result = resolveThemeRelease({tag, name});
+    const result = resolveThemeRelease({tag, name, version});
 
     // Assert
     assert.deepEqual(result, {
@@ -56,6 +57,27 @@ test('接頭辞が package.json の name と一致しないタグを拒む', () 
 
     // Act & Assert
     assert.throws(() => resolveThemeRelease({tag, name}));
+});
+
+test('タグの版が package.json の version と一致しなければ拒む', () => {
+    // Arrange
+    const tag = 'ywlr-v1.1.1';
+    const name = 'ywlr';
+    const version = '1.2.2';
+
+    // Act & Assert
+    assert.throws(() => resolveThemeRelease({tag, name, version}), {
+        message: 'タグの版 "1.1.1" は package.json の version "1.2.2" と同じである必要があります'
+    });
+});
+
+test('package.json の version が未設定なら拒む', () => {
+    // Arrange
+    const tag = 'ywlr-v1.0.0';
+    const name = 'ywlr';
+
+    // Act & Assert
+    assert.throws(() => resolveThemeRelease({tag, name}), /version/);
 });
 
 test('Ghost がアップロードを拒む予約テーマ名を拒む', () => {
@@ -141,6 +163,18 @@ test('CLI は不正なタグに対して stderr へメッセージを出して�
     // Assert
     assert.equal(result.status, 1);
     assert.equal(result.stderr.trim(), 'タグ "v1.0.0" が <prefix>-v<X.Y.Z> 形式ではありません');
+});
+
+test('CLI は package.json の version と版が違うタグに対して異常終了する', () => {
+    // Arrange
+    const packageJsonPath = writeFixturePackageJson('ywlr', '1.2.2');
+
+    // Act
+    const result = runCli(['ywlr-v1.1.1', packageJsonPath]);
+
+    // Assert
+    assert.equal(result.status, 1);
+    assert.equal(result.stderr.trim(), 'タグの版 "1.1.1" は package.json の version "1.2.2" と同じである必要があります');
 });
 
 test('接頭辞に大文字が含まれていれば拒む', () => {
