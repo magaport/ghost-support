@@ -117,6 +117,7 @@ yarn test:workflow
 ### テーマ名とタグの規則
 
 ブランチ名 = `package.json` の `name` = Release タグの接頭辞、という規則で統一している。
+`package.json` の `version` = Release タグの版（`<name>-v<X.Y.Z>` の `X.Y.Z`）も同じく揃える。Ghost 管理画面は `version` をテーマの版として表示するため、ずれると別の版が入っているように見える。
 `name` はそのまま zip 名になる（`gulpfile.js` が `package.json` の `name` を zip 名にするため）。
 
 `name` は小文字だけで書く。gscan が大文字を Error として報告するため、ワークフローも大文字を含む `name` では Release を作らない。
@@ -127,7 +128,17 @@ yarn test:workflow
 
 ### Release を作る
 
-GitHub の Releases で `Draft a new release` を開き、`Choose a tag` で `<name>-v1.0.0` を新規作成し、`Generate release notes` を押して `Publish release` する。
+先に `<branch>` ブランチで `package.json` の `version` を Release の版に上げてコミットする。
+
+```bash
+git switch <branch>
+git pull
+# package.json の "version" を 1.0.0 に書き換える
+git commit -am "chore: <branch> の version を 1.0.0 にする"
+git push
+```
+
+次に Release を作る。GitHub の Releases で `Draft a new release` を開き、`Choose a tag` で `<name>-v1.0.0` を新規作成し、`Generate release notes` を押して `Publish release` する。
 `Target` は既定でデフォルトブランチ（`main`）になっているため、`<branch>` に変える。
 publish した時点でタグが作られ、ワークフローがそのタグの指すコミットをビルドして `<name>.zip` を同じ Release に添付する。
 Release の名前と本文は UI で作ったものがそのまま残る。
@@ -138,8 +149,6 @@ publish から添付が終わるまでは asset がない状態になるため�
 タグを直接 push しても Release はできる。この場合はワークフローが Release を作り、本文は自動生成される。
 
 ```bash
-git switch <branch>
-git pull
 git tag <name>-v1.0.0
 git push origin <name>-v1.0.0
 ```
@@ -151,13 +160,16 @@ git tag <name>-v1.0.0 <commit>
 git push origin <name>-v1.0.0
 ```
 
-接頭辞と `name` が一致しない場合はワークフローが失敗し、zip は添付されない。
+接頭辞と `name`、または版と `version` が一致しない場合はワークフローが失敗し、zip は添付されない。
 
 ワークフローファイルはタグが指すコミットに含まれるものが使われるため、テーマを開発する各ブランチに同一内容で置いている。
 
 ### ワークフローが失敗したとき
 
 `タグの接頭辞 "<prefix>" は package.json の name "<name>" と同じである必要があります` が出た場合は、別ブランチのコミットにタグを打っている。
+
+`タグの版 "<X.Y.Z>" は package.json の version "<version>" と同じである必要があります` が出た場合は、`version` を上げる前のコミットにタグを打っている。
+下の手順で Release とタグを消し、`version` を上げたコミットに打ち直す。
 
 ビルドや添付で失敗したときは、原因を直してから run を再実行する。Release とタグはそのまま残る。
 
