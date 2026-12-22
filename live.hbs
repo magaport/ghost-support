@@ -1,0 +1,8 @@
+{{!< default }}
+{{!-- ライブ視聴ページ（/live/<公開ID>）。画面は Web Component が描画する。 --}}
+
+<main class="gh-main">
+    <unleash-live-watch site-title="{{@site.title}}" site-logo="{{img_url @site.logo}}"></unleash-live-watch>
+</main>
+
+{{> "components/live-init"}}
