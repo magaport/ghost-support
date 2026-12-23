@@ -1,0 +1,10 @@
+{{!-- 会員限定の配信を未ログインで開いた人への案内。出すかどうかは視聴ページの Web Component が決める。見た目は content-cta に合わせる --}}
+<div class="gh-post-upgrade-cta" slot="sign-up">
+	<div class="gh-post-upgrade-cta-content">
+		<h2>この配信は部員限定</h2>
+		<a class="gh-post-upgrade-signup-link" href="#/portal/signup" data-portal="signup">
+			{{t "🏀入部する⛹️"}}
+		</a>
+		<p class="gh-live-sign-in">すでに部員の方は<a href="#/portal/signin" data-portal="signin">ログイン</a></p>
+	</div>
+</div>
