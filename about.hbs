@@ -7,7 +7,15 @@
     <article class="gh-about-page-article">
         {{#if feature_image}}
             <div class="gh-about-thumbnail">
-                <img src="{{feature_image}}" alt="{{title}}" />
+                <img
+                    srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+                            {{img_url feature_image size="m" format="webp"}} 600w,
+                            {{img_url feature_image size="l" format="webp"}} 960w,
+                            {{img_url feature_image size="xl" format="webp"}} 1200w"
+                    sizes="(max-width: 390px) 100vw, 390px"
+                    src="{{img_url feature_image size="xl"}}"
+                    alt="{{title}}"
+                />
             </div>
         {{/if}}
 
