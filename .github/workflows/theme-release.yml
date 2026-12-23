@@ -31,15 +31,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - name: pnpm と Node.js を用意
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: '.node-version'
-          # zizmor の cache-poisoning ポリシーに合わせ、依存キャッシュを使わない
-          package-manager-cache: false
+          # タグの突き合わせに通ってからインストールする
+          install: false
 
       - name: タグと package.json の name・version を突き合わせる
         id: theme
@@ -96,18 +92,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - name: pnpm と Node.js を用意し、依存をインストール
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version-file: '.node-version'
-          # zizmor の cache-poisoning ポリシーに合わせ、依存キャッシュを使わない
-          package-manager-cache: false
-
-      - name: 依存をインストール
-        run: pnpm install --frozen-lockfile
+          require-lockfile: true
 
       - name: テーマ zip をビルド
         run: pnpm zip
