@@ -2,7 +2,7 @@
     "name": "voyageplus",
     "description": "髙木美帆公式コミュニティ  Voyage+",
     "demo": "https://voyage.unleashcms.dev",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "engines": {
         "ghost": ">=5.0.0",
         "node": ">=22.12.0"
