@@ -5,10 +5,18 @@
 ワークフローから呼ぶスクリプト（`.github/scripts/`）のテストは次で実行する。
 
 ```bash
-yarn test:workflow
+pnpm test:workflow
 ```
 
 `.node-version` の Node が必要（`node --test` のグロブ指定は Node 21 以降でのみ動く）。
+
+PR では `.github/workflows/test.yml` が、ビルド、gscan、zip の中身と元のファイルの突き合わせを行う。
+gscan はフォントや画像が壊れた zip も合格にするため、突き合わせを別に行っている。手元では次で確かめる。
+
+```bash
+pnpm zip
+pnpm test:zip
+```
 
 ## テーマ名とタグの規則
 

@@ -6,8 +6,8 @@
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/): v18.20.4
-- [Yarn](https://yarnpkg.com/): v1.22.22
+- [Node.js](https://nodejs.org/): `.node-version` の版（Unleash 本体と同じ版に揃える）
+- [pnpm](https://pnpm.io/): 版は `package.json` の `packageManager`
 - [ローカルのGhost環境](https://github.com/magaport/Unleash): yw-japanese ブランチ
   - `ghost/core/content/themes`以下の`source`ディレクトリを本リポジトリに置換する
 
@@ -18,21 +18,21 @@
 - packageのインストール
 
    ```bash
-   yarn install
+   pnpm install
    ```
 
 - serverの起動 
   - `/assets/css/` ファイルを編集できるようになり、自動的に `/assets/built/` にコンパイルされる
 
    ```bash
-   yarn dev
+   pnpm dev
    ```
 
 - (サイトにテーマファイルをアップロードするときにのみ使用)テーマファイルをzipする
   - `dist/<theme-name>.zip`に出力
 
    ```bash
-   yarn zip
+   pnpm zip
    ```
 
 ### EC連携のURL設定

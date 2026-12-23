@@ -19,11 +19,7 @@
                     {{#foreach posts}}
                         <article class="gh-home-post-card">
                             <a href="{{url}}">
-                                {{#if feature_image}}
-                                    <img src="{{feature_image}}" alt="{{title}}">
-                                {{else}}
-                                    <img src="{{asset "images/default_post_feature_img.png"}}" alt="{{title}}">
-                                {{/if}}
+                                {{> "components/post-thumbnail" sizes="469px"}}
                             </a>
                             <h3 class="gh-home-post-title">{{title}}</h3>
                             <div class="gh-home-post-meta">
@@ -41,11 +37,7 @@
                     {{#foreach posts}}
                         <article class="gh-home-post-card">
                             <a href="{{url}}">
-                                {{#if feature_image}}
-                                    <img src="{{feature_image}}" alt="{{title}}">
-                                {{else}}
-                                    <img src="{{asset "images/default_post_feature_img.png"}}" alt="{{title}}">
-                                {{/if}}
+                                {{> "components/post-thumbnail" sizes="469px"}}
                             </a>
                             <h3 class="gh-home-post-title">{{title}}</h3>
                             <div class="gh-home-post-meta">
