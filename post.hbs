@@ -63,18 +63,14 @@
     {{#if @member.paid}}
         {{#get "posts" include="authors" filter="id:-{{post.id}}" limit="2" as |next|}}
             {{#if next}}
-                <section class="recommend-container">
+                <section class="recommend-container" data-nosnippet>
                     <div class="recommend-container-inner">
                         <h2 class="recommend-container-title">You may also like</h2>
                         <div class="recommend-feed">
                             {{#foreach posts}}
                                 <article class="recommend-post-card">
                                     <a href="{{url}}">
-                                        {{#if feature_image}}
-                                            <img src="{{feature_image}}" alt="{{title}}">
-                                        {{else}}
-                                            <img src="{{asset "images/default_post_feature_img.png"}}" alt="{{title}}">
-                                        {{/if}}
+                                        {{> "components/post-thumbnail" sizes="236px"}}
                                     </a>
                                     <h3 class="recommend-post-title">{{title}}</h3>
                                     <time class="recommend-post-date" datetime="{{date format="YYYY-MM-DD"}}">
@@ -89,7 +85,7 @@
         {{/get}}
     {{!-- 無料メンバーの場合 --}}
     {{else}}
-        <section class="recommend-container">
+        <section class="recommend-container" data-nosnippet>
             <div class="recommend-container-inner">
                 <h2 class="recommend-container-title">You may also like</h2>
                 <div id="recommend-feed" class="recommend-feed">
@@ -98,11 +94,7 @@
                         {{#foreach freePosts}}
                             <article class="recommend-post-card">
                                 <a href="{{url}}">
-                                    {{#if feature_image}}
-                                        <img src="{{feature_image}}" alt="{{title}}">
-                                    {{else}}
-                                        <img src="{{asset "images/default_post_feature_img.png"}}" alt="{{title}}">
-                                    {{/if}}
+                                    {{> "components/post-thumbnail" sizes="236px"}}
                                 </a>
                                 <h3 class="recommend-post-title">{{title}}</h3>
                                 <time class="recommend-post-date" datetime="{{date format="YYYY-MM-DD"}}">
@@ -117,11 +109,7 @@
                         {{#foreach paidPosts}}
                             <article class="recommend-post-card">
                                 <a href="{{url}}">
-                                    {{#if feature_image}}
-                                        <img src="{{feature_image}}" alt="{{title}}">
-                                    {{else}}
-                                        <img src="{{asset "images/default_post_feature_img.png"}}" alt="{{title}}">
-                                    {{/if}}
+                                    {{> "components/post-thumbnail" sizes="236px"}}
                                 </a>
                                 <h3 class="recommend-post-title">{{title}}</h3>
                                 <time class="recommend-post-date" datetime="{{date format="YYYY-MM-DD"}}">

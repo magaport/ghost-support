@@ -1,0 +1,15 @@
+{{!-- 記事一覧と関連記事のサムネイル。sizes には、画像が描かれる幅を渡す。
+      記事一覧の枠は高さ 264px で固定で、枠より横長の画像は左右を切る。描かれる幅は切る前の幅（16:9 の画像で 469px）になる --}}
+{{#if feature_image}}
+    <img
+        srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+                {{img_url feature_image size="m" format="webp"}} 600w,
+                {{img_url feature_image size="l" format="webp"}} 960w,
+                {{img_url feature_image size="xl" format="webp"}} 1200w"
+        sizes="{{sizes}}"
+        src="{{img_url feature_image size="m"}}"
+        alt="{{title}}"
+    >
+{{else}}
+    <img src="{{asset "images/default_post_feature_img.png"}}" alt="{{title}}">
+{{/if}}
