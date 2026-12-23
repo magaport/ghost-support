@@ -4,7 +4,7 @@
 {{#post}}
 
 <main class="post-main gh-main" data-filter-tag="{{primary_tag.slug}}" data-post-id="{{id}}">
-    <section class="post-hero" {{#if feature_image}}style="background-image: url('{{img_url feature_image size="xl"}}')"{{/if}}>
+    <section class="post-hero" {{#if feature_image}}style="background-image: url('{{img_url feature_image size="xl" format="webp"}}')"{{/if}}>
         <div class="post-hero-tags">
             {{#if tags}}
                 {{#foreach tags}}
@@ -58,7 +58,7 @@
 {{#get "posts" filter="primary_tag:{{primary_tag.slug}}+id:-{{id}}" limit="3" page="1" include="tags,group" order="published_at desc" as |posts pages|}}
     {{#if posts}}
     {{>"components/articles-section" posts=posts enTitle="Articles" jaTitle="おすすめの記事" description="行ってみたい、食べてみたいがきっと見つかる。
-編集者の目線で選んだ、あなたのためのおすすめ記事です。" section_type="featured" showLoadMore=pages.next}}
+編集者の目線で選んだ、あなたのためのおすすめ記事です。" section_type="featured" showLoadMore=pages.next noSnippet=true}}
     {{/if}}
 {{/get}}
 

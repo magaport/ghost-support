@@ -6,10 +6,10 @@ Coverd のテーマファイル
 
 ```bash
 # install dependencies
-yarn install
+pnpm install
 
 # run development server
-yarn dev
+pnpm dev
 ```
 
 ### Routes の設定
