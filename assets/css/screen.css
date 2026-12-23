@@ -457,6 +457,11 @@ button.gh-form-input {
     min-height: 0;
 }
 
+/* 視聴ページは文字色を親から受け継ぐ。背景が暗い .gh-main の中で読めるように白にする */
+.gh-main > unleash-live-watch {
+    color: #fff;
+}
+
 .gh-main > :has(> product-list) {
     flex: 1;
     display: flex;
