@@ -458,23 +458,6 @@ button.gh-form-input {
     color: #fff;
 }
 
-/* 登録・ログインの案内は未ログインの人にだけ見せる。部品が読み込まれるまでは隠しておく */
-.gh-main > unleash-live-watch:not(:defined) {
-    display: none;
-}
-
-.gh-live-sign-in {
-    margin: 0;
-    color: #2B2B2B;
-    font-size: 1.4rem;
-    text-align: center;
-}
-
-.gh-main .gh-live-sign-in a {
-    color: inherit;
-    text-decoration: underline;
-}
-
 .gh-main > :has(> product-list) {
     flex: 1;
     display: flex;
