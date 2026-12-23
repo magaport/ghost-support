@@ -21,7 +21,13 @@
             </header>
 
             {{#if feature_image}}
-                <img class="voyage-article-image" src="{{img_url feature_image size="l"}}" alt="{{title}}">
+                <img class="voyage-article-image"
+                    srcset="{{img_url feature_image size="m" format="webp"}} 600w,
+                            {{img_url feature_image size="l" format="webp"}} 960w,
+                            {{img_url feature_image size="xl" format="webp"}} 1200w"
+                    sizes="min(100vw - 66px, 698px)"
+                    src="{{img_url feature_image size="l"}}"
+                    alt="{{title}}">
             {{/if}}
         {{/match}}
 

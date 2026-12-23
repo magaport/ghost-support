@@ -13,6 +13,7 @@
 
         {{#if feature_image}}
             <img class="voyage-article-image"
+                fetchpriority="high"
                 srcset="{{img_url feature_image size="m" format="webp"}} 600w,
                         {{img_url feature_image size="l" format="webp"}} 960w"
                 sizes="336px"
