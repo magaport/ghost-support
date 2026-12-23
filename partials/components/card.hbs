@@ -1,6 +1,16 @@
 <a class="raiden-card" href="{{url}}">
     {{#if feature_image}}
-        <img class="raiden-card-image" src="{{img_url feature_image size="m"}}" alt="{{title}}" loading="lazy">
+        {{!-- 正方形の枠より横長の画像は左右を切る。sizes は切る前の幅（16:9 の画像で枠の 1.78 倍）にする --}}
+        <img
+            class="raiden-card-image"
+            loading="lazy"
+            srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+                    {{img_url feature_image size="m" format="webp"}} 600w,
+                    {{img_url feature_image size="l" format="webp"}} 960w"
+            sizes="(max-width: 390px) 73vw, 287px"
+            src="{{img_url feature_image size="m"}}"
+            alt="{{title}}"
+        >
     {{else}}
         <span class="raiden-card-image"></span>
     {{/if}}

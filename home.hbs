@@ -8,7 +8,15 @@
 
         <div class="raiden-hero-brand">
             {{#if @site.logo}}
-                <img class="raiden-hero-logo" src="{{img_url @site.logo size="l"}}" alt="{{@site.title}}">
+                <img
+                    class="raiden-hero-logo"
+                    srcset="{{img_url @site.logo size="s" format="webp"}} 320w,
+                            {{img_url @site.logo size="m" format="webp"}} 600w,
+                            {{img_url @site.logo size="l" format="webp"}} 960w"
+                    sizes="284px"
+                    src="{{img_url @site.logo size="l"}}"
+                    alt="{{@site.title}}"
+                >
             {{else}}
                 <span class="raiden-hero-logo">{{@site.title}}</span>
             {{/if}}
@@ -16,7 +24,18 @@
 
         <div class="raiden-hero-visual">
             {{#if @site.cover_image}}
-                <img class="raiden-hero-image" src="{{img_url @site.cover_image size="xl"}}" alt="{{@site.title}}">
+                {{!-- 枠より横長の画像は左右を切って高さを枠に合わせる。sizes は切る前の幅（16:9 の画像で枠の 1.6 倍）にする --}}
+                <img
+                    class="raiden-hero-image"
+                    fetchpriority="high"
+                    srcset="{{img_url @site.cover_image size="s" format="webp"}} 320w,
+                            {{img_url @site.cover_image size="m" format="webp"}} 600w,
+                            {{img_url @site.cover_image size="l" format="webp"}} 960w,
+                            {{img_url @site.cover_image size="xl" format="webp"}} 1200w"
+                    sizes="(max-width: 390px) 160vw, 622px"
+                    src="{{img_url @site.cover_image size="xl"}}"
+                    alt="{{@site.title}}"
+                >
             {{else}}
                 <div class="raiden-hero-image"></div>
             {{/if}}

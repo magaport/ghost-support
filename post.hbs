@@ -19,7 +19,17 @@
         </header>
 
         {{#if feature_image}}
-            <img class="raiden-article-image" src="{{img_url feature_image size="xl"}}" alt="{{title}}">
+            <img
+                class="raiden-article-image"
+                fetchpriority="high"
+                srcset="{{img_url feature_image size="s" format="webp"}} 320w,
+                        {{img_url feature_image size="m" format="webp"}} 600w,
+                        {{img_url feature_image size="l" format="webp"}} 960w,
+                        {{img_url feature_image size="xl" format="webp"}} 1200w"
+                sizes="(max-width: 390px) 100vw, 390px"
+                src="{{img_url feature_image size="xl"}}"
+                alt="{{title}}"
+            >
         {{/if}}
 
         <div class="gh-content raiden-page-body">
