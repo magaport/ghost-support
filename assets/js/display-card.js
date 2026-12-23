@@ -17,6 +17,23 @@ function escapeHtml(str) {
 }
 
 /**
+ * Ghost に置いた画像の URL を、幅を縮めた WebP の URL に変える
+ * 外部の画像は Ghost で変換できないため、そのまま返す
+ * @param {string} url - 画像のURL
+ * @param {number} width - package.json の image_sizes にある幅
+ * @returns {string} 変換後の画像のURL
+ */
+function resizedImageUrl(url, width) {
+    const {origin, pathname} = new URL(url, window.location.href);
+    const prefix = '/content/images/';
+    if (origin !== window.location.origin || !pathname.startsWith(prefix)) {
+        return url;
+    }
+
+    return `${prefix}size/w${width}/format/webp/${pathname.slice(prefix.length)}`;
+}
+
+/**
  * 投稿データからcard.hbsパーシャルと同様のHTMLカードを生成
  * @param {Object} post - 投稿オブジェクト
  * @param {string} post.url - 投稿のURL
@@ -57,7 +74,7 @@ function createPostCard(post, options = {}) {
     }).join('');
 
     // 画像URLの生成（サイズ付き）
-    const featureImageUrl = featureImage || '/assets/images/default-post-image.png?';
+    const featureImageUrl = featureImage ? resizedImageUrl(featureImage, 600) : '/assets/images/default-post-image.png?';
     const backgroundStyle = `background-image: url(${featureImageUrl})`;
 
     // いいねボタンのHTML生成
@@ -85,7 +102,7 @@ function createPostCard(post, options = {}) {
                 <a class="post-feature-image" href="${post.url}" style="${backgroundStyle}"></a>
                 ${
                     groupLogoImage
-                        ? `<a class="post-magazine-logo" href="/magazine?group=${post.group.slug}" class="card-magazine-logo" style="background-image: url(${groupLogoImage})"></a>`
+                        ? `<a class="post-magazine-logo" href="/magazine?group=${post.group.slug}" class="card-magazine-logo" style="background-image: url(${resizedImageUrl(groupLogoImage, 160)})"></a>`
                         : ''
                 }
                 ${likeButtonHtml}

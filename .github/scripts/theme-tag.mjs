@@ -1,5 +1,5 @@
 // Release ワークフローが、タグの指すコミットをビルドしてよいかを決めるために使う。
-// 別ブランチへの誤ったタグと、Ghost や gscan が受け付けない名前での Release をここで止める。
+// 別ブランチへの誤ったタグ、package.json の version と版が違うタグ、Ghost や gscan が受け付けない名前での Release をここで止める。
 
 import {readFileSync, appendFileSync} from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,7 @@ export function assertUploadableThemeName(name) {
     }
 }
 
-export function resolveThemeRelease({tag, name}) {
+export function resolveThemeRelease({tag, name, version: packageVersion}) {
     if (!name) {
         throw new Error('package.json の name が未設定です');
     }
@@ -35,6 +35,11 @@ export function resolveThemeRelease({tag, name}) {
 
     if (prefix !== name) {
         throw new Error(`タグの接頭辞 "${prefix}" は package.json の name "${name}" と同じである必要があります`);
+    }
+
+    // Ghost 管理画面は package.json の version をテーマの版として表示するため、タグの版とずれると別の版に見える
+    if (version !== packageVersion) {
+        throw new Error(`タグの版 "${version}" は package.json の version "${packageVersion}" と同じである必要があります`);
     }
 
     return {
@@ -52,9 +57,9 @@ function main() {
     }
 
     const packageJsonPath = packageJsonPathArg ?? './package.json';
-    const {name} = JSON.parse(readFileSync(path.resolve(packageJsonPath), 'utf8'));
+    const {name, version} = JSON.parse(readFileSync(path.resolve(packageJsonPath), 'utf8'));
 
-    const {zipPath} = resolveThemeRelease({tag, name});
+    const {zipPath} = resolveThemeRelease({tag, name, version});
     const outputLines = [`name=${name}`, `zip=${zipPath}`];
 
     console.log(outputLines.join('\n'));
