@@ -3,11 +3,12 @@ const pump = require('pump');
 const path = require('path');
 const releaseUtils = require('@tryghost/release-utils');
 const inquirer = require('inquirer');
+const {mergeLocales} = require('@tryghost/theme-translations/build');
 
 // gulp plugins and utils
 const livereload = require('gulp-livereload');
 const postcss = require('gulp-postcss');
-const zip = require('gulp-zip');
+const zip = require('gulp-zip').default;
 const concat = require('gulp-concat');
 const uglify = require('gulp-uglify');
 const beeper = require('beeper');
@@ -16,7 +17,7 @@ const fs = require('fs');
 // postcss plugins
 const autoprefixer = require('autoprefixer');
 const cssnano = require('cssnano');
-const easyimport = require('postcss-easy-import');
+const postcssImport = require('postcss-import');
 
 const REPO = 'TryGhost/Source';
 const REPO_READONLY = 'TryGhost/Source';
@@ -47,7 +48,7 @@ function css(done) {
     pump([
         src('assets/css/screen.css', {sourcemaps: true}),
         postcss([
-            easyimport,
+            postcssImport(),
             autoprefixer(),
             cssnano()
         ]),
@@ -78,10 +79,15 @@ function zipper(done) {
             '**',
             '!node_modules', '!node_modules/**',
             '!dist', '!dist/**',
-            '!yarn-error.log',
-            '!yarn.lock',
+            '!pnpm-debug.log',
+            '!pnpm-lock.yaml',
+            // Keep pnpm-workspace.yaml so standalone installs inherit
+            // the supply-chain policy.
+            '!AGENTS.md',
+            '!CLAUDE.md',
             '!gulpfile.js'
-        ]),
+        // gulp 5 は指定がないとファイルを UTF-8 の文字列として読み、フォントと画像を壊す
+        ], {encoding: false}),
         zip(filename),
         dest('dist/')
     ], handleError(done));
@@ -90,15 +96,17 @@ function zipper(done) {
 const cssWatcher = () => watch('assets/css/**', css);
 const jsWatcher = () => watch('assets/js/**', js);
 const hbsWatcher = () => watch(['*.hbs', 'partials/**/*.hbs'], hbs);
-const watcher = parallel(cssWatcher, jsWatcher, hbsWatcher);
-const build = series(css, js);
+const localesWatcher = () => watch('./locales-local/**/*.json', mergeLocales());
+const watcher = parallel(cssWatcher, jsWatcher, hbsWatcher, localesWatcher);
+// サイト専用のテーマは日本語の locales しか持たないので、locales-local を置いたテーマだけ共通の翻訳をまとめる
+const build = fs.existsSync('./locales-local') ? series(css, js, mergeLocales()) : series(css, js);
 
 exports.build = build;
 exports.zip = series(build, zipper);
 exports.default = series(build, serve, watcher);
 
 exports.release = async () => {
-    // @NOTE: https://yarnpkg.com/lang/en/docs/cli/version/
+    // @NOTE: https://pnpm.io/cli/version
     // require(./package.json) can run into caching issues, this re-reads from file everytime on release
     let packageJSON = JSON.parse(fs.readFileSync('./package.json'));
     const newVersion = packageJSON.version;
@@ -118,11 +126,12 @@ exports.release = async () => {
     }
 
     try {
-        const result = await inquirer.prompt([{
+        const prompt = inquirer.createPromptModule();
+        const result = await prompt([{
             type: 'input',
             name: 'compatibleWithGhost',
             message: 'Which version of Ghost is it compatible with?',
-            default: '5.0.0'
+            default: '5.67.0'
         }]);
 
         const compatibleWithGhost = result.compatibleWithGhost;

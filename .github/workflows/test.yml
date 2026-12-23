@@ -1,0 +1,43 @@
+name: Test
+
+on:
+  pull_request:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: pnpm と Node.js を用意し、依存をインストール
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          require-lockfile: true
+
+      - name: ワークフローから呼ぶスクリプトのテスト
+        run: pnpm test:workflow
+
+      - name: テーマ zip をビルド
+        run: pnpm zip
+
+      - name: zip の中身が元のファイルと同じか確かめる
+        run: pnpm test:zip
+
+      - name: zip を gscan で検査する
+        run: pnpm exec gscan -z --verbose dist/*.zip

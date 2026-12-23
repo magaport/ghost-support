@@ -17,7 +17,6 @@
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
-    column-gap: 16px;
     align-items: flex-start;
     /* グリッドで隣のカードの高さまで伸ばされても、折り返した見出しを画像の下に詰めておく */
     align-content: flex-start;

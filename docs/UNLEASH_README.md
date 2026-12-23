@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- **Node.js**: 現行の Ghost がサポートする LTS（2025/09/25 時点 v22 系）
-- **パッケージマネージャ**: Yarn 1.x
+- **Node.js**: `.node-version` の版（Unleash 本体と同じ版に揃える）
+- **パッケージマネージャ**: pnpm（版は `package.json` の `packageManager`）
 - **ローカルの Ghost 環境**: 開発モード
   - 通常は `content/themes/<your-theme>` 配下にテーマを配置（またはシンボリックリンク）
 
@@ -29,14 +29,13 @@ package.json     # テーマのメタ情報・カスタム設定
 ### 1) 依存インストール
 
 ```bash
-yarn install
-# または npm ci
+pnpm install
 ```
 
 ### 2) 開発サーバ（アセット監視・ビルド）
 
 ```bash
-yarn dev
+pnpm dev
 ```
 
 - `assets/css/`（あるいは `src/`）の変更を監視し、`assets/built/` へ自動ビルド
@@ -58,7 +57,7 @@ PREVIEW_ADMIN_API_KEY = "<Admin API キー>"
 ```
 
 ```bash
-yarn deploy:local  # zip をビルドし、upload → activate する
+pnpm deploy:local  # zip をビルドし、upload → activate する
 ```
 
 > 既存プロジェクトで `ghost/core/content/themes` 以下を直接置換する運用の場合は、環境更新時の衝突や追従コストに注意。標準の `content/themes` 配下運用が推奨です。
@@ -70,19 +69,32 @@ yarn deploy:local  # zip をビルドし、upload → activate する
 テーマの品質・互換性は **gscan** でチェックできます。
 
 ```bash
-# ディレクトリを検証
-yarn dlx gscan .
-# もしくは
-npx gscan .
+# ビルドして、ディレクトリを検証
+pnpm test
 
 # zip を検証
-yarn dlx gscan -z dist/theme.zip
-# もしくは
-npx gscan -z dist/theme.zip
+pnpm exec gscan -z dist/<theme-name>.zip
 ```
 
 - エラー（Fatal）はアップロード時にもブロックされます
 - 警告（Warning）は非推奨 API 等の早期検知に有効
+
+PR では `.github/workflows/test.yml` が、ビルド、gscan、zip の中身と元のファイルの突き合わせを行う。
+gscan はフォントや画像が壊れた zip も合格にするため、突き合わせを別に行っている。手元では次で確かめる。
+
+```bash
+pnpm zip
+pnpm test:zip
+```
+
+---
+
+## 翻訳（locales）
+
+`locales-local/` があるテーマでは、ビルドがフォーク元の共通の翻訳と `locales-local/` をまとめて `locales/` に書き出す。
+日本語は共通の翻訳にないので `locales-local/ja.json` に書く。`locales/` は直接編集しない。
+
+`locales-local/` がないテーマでは、`locales/ja.json` を直接編集する。
 
 ---
 
@@ -91,7 +103,7 @@ npx gscan -z dist/theme.zip
 ### 配布用 ZIP 作成
 
 ```bash
-yarn zip  # dist/<theme-name>.zip に出力（プロジェクトの script 前提）
+pnpm zip  # dist/<theme-name>.zip に出力（プロジェクトの script 前提）
 ```
 
 ### 反映方法
@@ -109,7 +121,7 @@ yarn zip  # dist/<theme-name>.zip に出力（プロジェクトの script 前�
 ワークフローから呼ぶスクリプト（`.github/scripts/`）のテストは次で実行する。
 
 ```bash
-yarn test:workflow
+pnpm test:workflow
 ```
 
 `.node-version` の Node が必要（`node --test` のグロブ指定は Node 21 以降でのみ動く）。
